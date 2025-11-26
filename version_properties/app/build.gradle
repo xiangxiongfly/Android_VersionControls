@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace project.property("namespace")
+    compileSdk project.property("compileSdk").toInteger()
+
+    defaultConfig {
+        applicationId project.property("applicationId")
+        minSdk project.property("minSdk").toInteger()
+        targetSdk project.property("targetSdk").toInteger()
+        versionCode project.property("versionCode").toInteger()
+        versionName project.property("versionName")
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:${project.property("ktx")}"
+    implementation "androidx.appcompat:appcompat:${project.property("appcompat")}"
+    implementation "com.google.android.material:material:${project.property("material")}"
+    implementation "androidx.constraintlayout:constraintlayout:${project.property("constraintlayout")}"
+    implementation "com.google.android.flexbox:flexbox:${project.property("flexbox")}"
+    implementation "com.github.bumptech.glide:glide:${project.property("glide")}"
+}

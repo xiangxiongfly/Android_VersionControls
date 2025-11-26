@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace rootProject.ext.android["namespace"]
+    compileSdk rootProject.ext.android["compileSdk"]
+
+    defaultConfig {
+        applicationId rootProject.ext.android["applicationId"]
+        minSdk rootProject.ext.android["minSdk"]
+        targetSdk rootProject.ext.android["targetSdk"]
+        versionCode rootProject.ext.android["versionCode"]
+        versionName rootProject.ext.android["versionName"]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+}
+
+dependencies {
+//    def ktx_version = "1.9.0"
+//    def appcompat_version = "1.6.1"
+//    def material_version = "1.6.0"
+//    def constraintlayout_version = "1.6.0"
+//    def flexbox_version = "3.0.0"
+//    def glide_version = "4.12.0"
+//    implementation "androidx.core:core-ktx:${ktx_version}"
+//    implementation "androidx.appcompat:appcompat:${appcompat_version}"
+//    implementation "com.google.android.material:material:${material_version}"
+//    implementation "androidx.constraintlayout:constraintlayout:${constraintlayout_version}"
+//    implementation "com.google.android.flexbox:flexbox:${flexbox_version}"
+//    implementation "com.github.bumptech.glide:glide:${glide_version}"
+
+    implementation rootProject.ext.dependencies["core-ktx"]
+    implementation rootProject.ext.dependencies["appcompat"]
+    implementation rootProject.ext.dependencies["material"]
+    implementation rootProject.ext.dependencies["constraintlayout"]
+    implementation rootProject.ext.dependencies["flexbox"]
+    implementation rootProject.ext.dependencies["glide"]
+}
